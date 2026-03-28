@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marketing Proposal — Namaste Mewar & Royal Arabia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E8C0;
+    --deep: #0D0A06;
+    --dark: #1A1409;
+    --card-bg: #16110A;
+    --border: rgba(201,168,76,0.2);
+    --text: #F0E8D8;
+    --muted: #9E8E72;
+    --accent-red: #C0392B;
+    --accent-green: #2E7D52;
+    --white: #FDFAF4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(192,57,43,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 60%, rgba(46,125,82,0.06) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    opacity: 0.5;
+  }
+
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 90px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+    max-width: 900px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+
+  .hero-divider {
+    margin: 40px auto;
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .hero-restaurants {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.1s forwards;
+  }
+
+  .resto-badge {
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.06);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+  .resto-badge:hover { background: rgba(201,168,76,0.14); border-color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 680px;
+    line-height: 1.8;
+  }
+
+  hr.gold-rule {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 80px 0;
+  }
+
+  /* ── ABOUT RESTAURANTS ── */
+  .restaurants-section { padding: 100px 0 60px; }
+
+  .resto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .resto-card {
+    background: var(--card-bg);
+    padding: 52px 44px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .resto-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .resto-card.mewar::before { background: linear-gradient(to right, var(--accent-green), var(--gold)); }
+  .resto-card.arabia::before { background: linear-gradient(to right, var(--accent-red), var(--gold)); }
+
+  .resto-card:hover {
+    background: #1E1710;
+    transform: translateY(-4px);
+  }
+
+  .resto-card .icon {
+    font-size: 40px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .resto-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .resto-card .insta {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .resto-card p {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .resto-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tag-veg { background: rgba(46,125,82,0.15); color: #5DBB8A; border: 1px solid rgba(46,125,82,0.3); }
+  .tag-premium { background: rgba(192,57,43,0.12); color: #E07060; border: 1px solid rgba(192,57,43,0.3); }
+
+  /* ── PROBLEM & OPPORTUNITY ── */
+  .opportunity-section { padding: 80px 0; }
+
+  .opp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .opp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px 36px;
+    position: relative;
+  }
+
+  .opp-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .opp-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .opp-card ul li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .opp-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* ── STRATEGY ── */
+  .strategy-section { padding: 80px 0; }
+
+  .strategy-steps {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .step-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .step-content p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 620px;
+  }
+
+  .step-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  }
+
+  .mini-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(201,168,76,0.08);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  /* ── PLATFORMS ── */
+  .platforms-section { padding: 60px 0 80px; }
+
+  .platform-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .platform-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .platform-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    transform: translateY(-6px);
+  }
+
+  .platform-icon { font-size: 36px; margin-bottom: 16px; }
+
+  .platform-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .platform-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section { padding: 100px 0 120px; }
+
+  .pkg-intro {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .packages-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .pkg-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s;
+  }
+
+  .pkg-card:hover { transform: translateY(-8px); }
+
+  .pkg-card.featured {
+    border-color: var(--gold);
+    box-shadow: 0 0 60px rgba(201,168,76,0.12), 0 0 120px rgba(201,168,76,0.06);
+  }
+
+  .pkg-card.featured::after {
+    content: '★ MOST POPULAR';
+    position: absolute;
+    top: 20px; right: -36px;
+    background: var(--gold);
+    color: var(--deep);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    padding: 5px 48px;
+    transform: rotate(45deg);
+  }
+
+  .pkg-header {
+    padding: 40px 40px 32px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .pkg-card.featured .pkg-header {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
+  }
+
+  .pkg-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .pkg-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 68px;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .pkg-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--muted);
+    vertical-align: middle;
+  }
+
+  .pkg-desc {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .pkg-body { padding: 36px 40px; }
+
+  .pkg-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pkg-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .pkg-list li .check {
+    color: var(--gold);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pkg-list li .check.star { color: #f0c040; }
+
+  .pkg-section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 24px 0 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .pkg-cta {
+    margin: 32px 40px 40px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 16px 32px;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep);
+  }
+  .btn-gold:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 8px 32px rgba(201,168,76,0.3); }
+
+  /* ── SPECIAL OFFER BANNER ── */
+  .offer-banner {
+    margin: 40px 0 0;
+    background: linear-gradient(135deg, #0D1A12, #0A1208);
+    border: 1px solid rgba(46,125,82,0.4);
+    border-radius: 6px;
+    padding: 36px 40px;
+    position: relative;
+    overflow: hidden;
+    grid-column: 1 / -1;
+  }
+
+  .offer-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent-green), var(--gold), var(--accent-green));
+  }
+
+  .offer-glow {
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(46,125,82,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .offer-badge {
+    display: inline-block;
+    background: rgba(46,125,82,0.2);
+    border: 1px solid rgba(46,125,82,0.4);
+    color: #5DBB8A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+  }
+
+  .offer-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .offer-banner h3 em { color: var(--gold); font-style: italic; }
+
+  .offer-price-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .offer-old {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--muted);
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .offer-new {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+  }
+
+  .offer-save {
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.4);
+    color: #E07060;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border-radius: 30px;
+  }
+
+  .offer-note {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  /* ── RESULTS SECTION ── */
+  .results-section { padding: 80px 0; }
+
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 56px;
+  }
+
+  .metric {
+    background: var(--card-bg);
+    padding: 44px 32px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .metric:hover { background: #1E1710; }
+
+  .metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PROCESS ── */
+  .process-section { padding: 60px 0 80px; }
+
+  .timeline {
+    position: relative;
+    margin-top: 60px;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 48px 40px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.12);
+  }
+
+  .timeline-week {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── WHY US ── */
+  .whyus-section { padding: 60px 0 100px; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 52px;
+  }
+
+  .why-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px 28px;
+    transition: all 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-4px);
+  }
+
+  .why-icon { font-size: 28px; margin-bottom: 18px; }
+
+  .why-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .why-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CTA FOOTER ── */
+  .cta-section {
+    padding: 120px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-section h2 em { color: var(--gold); font-style: italic; }
+
+  .cta-section p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-wa:hover { background: #20B858; box-shadow: 0 8px 32px rgba(37,211,102,0.25); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .resto-grid, .opp-grid, .packages-row, .why-grid { grid-template-columns: 1fr; }
+    .platform-row { grid-template-columns: 1fr 1fr; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+    .step { grid-template-columns: 50px 1fr; gap: 20px; }
+    .pkg-card.featured::after { display: none; }
+    .offer-banner { grid-column: 1; }
+  }
+
+  @media (max-width: 480px) {
+    .platform-row, .metrics-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-label">Confidential Marketing Proposal · Udaipur, Rajasthan</div>
+  <h1>Turn Tables into <em>Revenue</em>.<br>Grow Your Restaurants Online.</h1>
+  <p class="hero-sub">A complete digital marketing strategy built to drive real footfall, online orders, and brand awareness for Udaipur's finest dining experiences.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-restaurants">
+    <div class="resto-badge">🌿 Namaste Mewar Restaurant</div>
+    <div class="resto-badge">🌙 Royal Arabia Restaurant</div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT RESTAURANTS ══════════ -->
+<section class="restaurants-section">
+  <div class="container">
+    <div class="section-label">Your Restaurants</div>
+    <h2 class="section-title">Two Iconic Dining Experiences<br>in the <em>Heart of Udaipur</em></h2>
+    <p class="section-body">You're running two beloved restaurants in one of India's most visited cities. With the right digital presence, these restaurants can dominate Udaipur's food scene — online and offline.</p>
+
+    <div class="resto-grid">
+      <div class="resto-card mewar">
+        <span class="icon">🌿</span>
+        <h3>Namaste Mewar Restaurant</h3>
+        <div class="insta">@namastemewarrestaurant</div>
+        <p>A celebration of authentic Mewari cuisine and Rajasthani flavours. Namaste Mewar brings the rich culinary heritage of Rajasthan to every plate — from dal baati churma to laal maas. The restaurant offers an immersive cultural dining experience that tourists and locals alike cherish. With its strong identity rooted in tradition, Namaste Mewar has incredible potential to become the go-to name when anyone searches "Rajasthani food in Udaipur."</p>
+        <span class="resto-tag tag-veg">Heritage · Rajasthani Cuisine</span>
+      </div>
+      <div class="resto-card arabia">
+        <span class="icon">🌙</span>
+        <h3>Royal Arabia Restaurant</h3>
+        <div class="insta">@royal_arabia_restaurant</div>
+        <p>An exotic Middle Eastern dining experience in the City of Lakes. Royal Arabia brings the richness of Arabic and Mughal-inspired cuisines — kebabs, shawarma, biryanis, and more — to Udaipur's diverse food lovers. With a premium ambiance and bold flavours, Royal Arabia appeals to upscale diners, corporate gatherings, and tourists craving something beyond the ordinary. The brand has all the ingredients to become Udaipur's most talked-about premium dining destination.</p>
+        <span class="resto-tag tag-premium">Premium · Arabic & Mughal Cuisine</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" style="max-width:1080px;margin-left:auto;margin-right:auto;"/>
+
+<!-- ══════════ OPPORTUNITY ══════════ -->
+<section class="opportunity-section">
+  <div class="container">
+    <div class="section-label">The Opportunity</div>
+    <h2 class="section-title">Where Your Restaurants <em>Stand Today</em><br>— And Where We Take You</h2>
+
+    <div class="opp-grid">
+      <div class="opp-card">
+        <h4>⚠️ Current Challenges</h4>
+        <ul>
+          <li>Limited social media presence and inconsistent posting frequency</li>
+          <li>Missing out on tourists actively searching for food in Udaipur on Instagram & Google</li>
+          <li>No targeted Meta Ads reaching the right local and tourist audience</li>
+          <li>Competitors with lesser food quality are getting more visibility online</li>
+          <li>No video content strategy to showcase ambiance, food, and experience</li>
+          <li>No WhatsApp marketing to retain and re-engage existing customers</li>
+        </ul>
+      </div>
+      <div class="opp-card">
+        <h4>✨ The Opportunity</h4>
+        <ul>
+          <li>Udaipur receives millions of domestic and international tourists annually</li>
+          <li>Food content on Instagram Reels gets 3–5× more reach than static posts</li>
+          <li>Meta Ads in Udaipur are highly cost-effective with low CPM for restaurant audiences</li>
+          <li>Influencer marketing drives massive word-of-mouth in Tier 2 food scenes</li>
+          <li>A consistent brand presence converts curious visitors into loyal customers</li>
+          <li>WhatsApp automation can turn one-time diners into repeat customers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" style="max-width:1080px;margin-left:auto;margin-right:auto;"/>
+
+<!-- ══════════ STRATEGY ══════════ -->
+<section class="strategy-section">
+  <div class="container">
+    <div class="section-label">Our Strategy</div>
+    <h2 class="section-title">How We Will <em>Grow Your Revenue</em></h2>
+    <p class="section-body">We build a full-funnel marketing system — from awareness to footfall — customised specifically for Udaipur's restaurant audience including locals, tourists, and food bloggers.</p>
+
+    <div class="strategy-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Brand Positioning & Visual Identity</h4>
+          <p>Before we post a single reel, we align your social media presence with your brand story. We craft a consistent visual language — colour palette, tone of voice, typography, and content style — that makes both Namaste Mewar and Royal Arabia instantly recognisable and scroll-stopping on Instagram and Facebook.</p>
+          <div class="step-tags">
+            <span class="mini-tag">Brand Audit</span>
+            <span class="mini-tag">Content Style Guide</span>
+            <span class="mini-tag">Bio Optimisation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>High-Impact Content Creation</h4>
+          <p>We produce professional-grade Reels, AI-assisted videos, UGC-style food content, and beautifully designed posters every month. Mouth-watering food photography angles, behind-the-kitchen storytelling, and "Udaipur ke best khane" style content that people love to share. Every piece of content is designed to stop the thumb and spark curiosity.</p>
+          <div class="step-tags">
+            <span class="mini-tag">Faceless AI Videos</span>
+            <span class="mini-tag">UGC Style</span>
+            <span class="mini-tag">Reels & Posters</span>
+            <span class="mini-tag">Influencer Video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Meta Ads — Targeted to Udaipur & Beyond</h4>
+          <p>We run precision-targeted Meta (Facebook + Instagram) ad campaigns to reach hungry customers in Udaipur — including tourists checking into hotels, locals celebrating occasions, and food lovers within a 15 km radius. We A/B test creatives, refine audiences weekly, and optimise every rupee of your ad spend for maximum restaurant footfall and table bookings.</p>
+          <div class="step-tags">
+            <span class="mini-tag">Local Geo-Targeting</span>
+            <span class="mini-tag">Tourist Audience</span>
+            <span class="mini-tag">Retargeting</span>
+            <span class="mini-tag">A/B Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Influencer Collaboration in Udaipur</h4>
+          <p>We connect you with local Udaipur food influencers and micro-influencers whose audience trusts their recommendations. A single well-produced influencer visit can reach 50,000+ people in Udaipur and Rajasthan. We handle the entire process — outreach, visit coordination, content brief, and post review — so you just welcome the guest.</p>
+          <div class="step-tags">
+            <span class="mini-tag">Food Influencers</span>
+            <span class="mini-tag">Udaipur Creators</span>
+            <span class="mini-tag">Authentic Reviews</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h4>Performance Tracking & Monthly Reports</h4>
+          <p>Every campaign is tracked. We share clear, jargon-free monthly reports showing you exactly how many people saw your content, how many clicked your ads, how many visited your profile, and what drove the most engagement. Data drives every decision we make — no guesswork, only results.</p>
+          <div class="step-tags">
+            <span class="mini-tag">Monthly Reports</span>
+            <span class="mini-tag">Ad Analytics</span>
+            <span class="mini-tag">Growth Metrics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" style="max-width:1080px;margin-left:auto;margin-right:auto;"/>
+
+<!-- ══════════ PLATFORMS ══════════ -->
+<section class="platforms-section">
+  <div class="container">
+    <div class="section-label">Platforms We Work On</div>
+    <h2 class="section-title">Where Your Customers <em>Already Are</em></h2>
+
+    <div class="platform-row">
+      <div class="platform-card">
+        <div class="platform-icon">📸</div>
+        <h5>Instagram</h5>
+        <p>Reels, Stories, Carousels, and Profile optimisation to build a hungry, engaged local following. Instagram is the #1 platform for food discovery in India.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">📘</div>
+        <h5>Facebook</h5>
+        <p>Community posts, event promotions, and Facebook Ads targeting Udaipur locals and tourists — especially effective for the 30–55 age demographic.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">📣</div>
+        <h5>Meta Ads Manager</h5>
+        <p>Advanced ad campaigns using lookalike audiences, retargeting pixels, and location-based targeting to bring diners directly to your door.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">💬</div>
+        <h5>WhatsApp (35K Plan)</h5>
+        <p>Automated WhatsApp broadcasts, menu updates, offers, and personalised messages to convert past customers into repeat visitors.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">🎬</div>
+        <h5>Video Content (Reels & AI)</h5>
+        <p>Faceless AI videos, UGC-style food reels, and influencer walkthroughs that generate massive organic reach without paid promotion.</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">📊</div>
+        <h5>Analytics & Insights</h5>
+        <p>Monthly dashboards showing reach, engagement, ad ROI, follower growth, and real business impact so you always know exactly where your money goes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RESULTS ══════════ -->
+<section class="results-section">
+  <div class="container">
+    <div class="section-label">Expected Results</div>
+    <h2 class="section-title">What to <em>Expect</em> in 90 Days</h2>
+
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="metric-num">3×</div>
+        <div class="metric-label">Growth in Instagram<br>Profile Visits</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">50K+</div>
+        <div class="metric-label">Monthly Ad Reach<br>in Udaipur</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">10K+</div>
+        <div class="metric-label">New Followers Across<br>Both Restaurants</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">30%↑</div>
+        <div class="metric-label">Increase in<br>Table Inquiries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" style="max-width:1080px;margin-left:auto;margin-right:auto;"/>
+
+<!-- ══════════ TIMELINE ══════════ -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-label">Onboarding Timeline</div>
+    <h2 class="section-title">From Day One to <em>Full Launch</em></h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-week">Week 1</div>
+        <h4>Discovery & Brand Audit</h4>
+        <p>We meet with your team, study both restaurants, analyse your current social media, identify competitor gaps, and finalise the content strategy for both brands.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-week">Week 2</div>
+        <h4>Content Creation Begins</h4>
+        <p>First batch of videos, posters, and ad creatives are produced. Influencer outreach begins. Ad accounts are set up and pixel is installed on your platforms.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-week">Week 3</div>
+        <h4>Campaigns Go Live</h4>
+        <p>Meta Ads launch. First content posts go up. Influencer visit is scheduled. WhatsApp automation (35K plan) is configured and broadcast lists are built.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-week">Week 4 & Beyond</div>
+        <h4>Optimise, Scale & Report</h4>
+        <p>We review ad performance, double down on winning creatives, publish remaining content, and share your first monthly performance report. Every month gets better.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule" style="max-width:1080px;margin-left:auto;margin-right:auto;"/>
+
+<!-- ══════════ PACKAGES ══════════ -->
+<section class="packages-section">
+  <div class="container">
+    <div class="pkg-intro">
+      <div class="section-label">Pricing Packages</div>
+      <h2 class="section-title">Choose Your <em>Growth Plan</em></h2>
+      <p class="section-body" style="margin:0 auto;text-align:center;">Both packages include full SMM management + Meta Ads. No hidden charges. No confusing add-ons. Just results.</p>
+    </div>
+
+    <div class="packages-row">
+
+      <!-- 25K PACKAGE -->
+      <div class="pkg-card">
+        <div class="pkg-header">
+          <div class="pkg-name">Starter Growth Plan</div>
+          <div class="pkg-price">₹25,000 <span>/ month</span></div>
+          <p class="pkg-desc">Perfect to establish your digital presence and start generating consistent footfall through social media and targeted ads.</p>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-label">📹 Video Content</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> 4 Professional Videos per month<br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block">(Mix of Faceless AI Videos / UGC-style / Product Showcase Videos)</small></li>
+            <li><span class="check">✦</span> 1 Influencer Video — Local Udaipur food creator visit & reel</li>
+          </ul>
+
+          <div class="pkg-section-label">🎨 Graphic Content</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> 8 Premium Designed Posters (Offers, Menu, Festive, Branding)</li>
+            <li><span class="check">✦</span> Instagram Story graphics included</li>
+          </ul>
+
+          <div class="pkg-section-label">📣 Meta Ads Management</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> Facebook & Instagram Ad Campaign Setup</li>
+            <li><span class="check">✦</span> Audience Research — Udaipur locals + tourist targeting</li>
+            <li><span class="check">✦</span> Ad copywriting & creative design</li>
+            <li><span class="check">✦</span> Weekly performance monitoring & optimisation</li>
+          </ul>
+
+          <div class="pkg-section-label">📊 Management & Reporting</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> Full Instagram & Facebook page management</li>
+            <li><span class="check">✦</span> Caption writing with hashtag strategy</li>
+            <li><span class="check">✦</span> Monthly performance report</li>
+            <li><span class="check">✦</span> Dedicated account manager</li>
+          </ul>
+        </div>
+        <div class="pkg-cta">
+          <a href="#contact" class="btn btn-outline">Choose Starter Plan</a>
+        </div>
+      </div>
+
+      <!-- 35K PACKAGE -->
+      <div class="pkg-card featured">
+        <div class="pkg-header">
+          <div class="pkg-name">Premium Revenue Plan</div>
+          <div class="pkg-price">₹35,000 <span>/ month</span></div>
+          <p class="pkg-desc">Everything in the Starter plan, plus WhatsApp automation to re-engage past customers and drive repeat sales — the ultimate growth engine.</p>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-section-label">📹 Video Content</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> 4 Professional Videos per month<br><small style="color:var(--muted);font-size:12px;margin-top:4px;display:block">(Mix of Faceless AI Videos / UGC-style / Product Showcase Videos)</small></li>
+            <li><span class="check">✦</span> 1 Influencer Video — Local Udaipur food creator visit & reel</li>
+          </ul>
+
+          <div class="pkg-section-label">🎨 Graphic Content</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> 8 Premium Designed Posters (Offers, Menu, Festive, Branding)</li>
+            <li><span class="check">✦</span> Instagram Story graphics included</li>
+          </ul>
+
+          <div class="pkg-section-label">📣 Meta Ads Management</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> Facebook & Instagram Ad Campaign Setup</li>
+            <li><span class="check">✦</span> Audience Research — Udaipur locals + tourist targeting</li>
+            <li><span class="check">✦</span> Ad copywriting & creative design</li>
+            <li><span class="check">✦</span> Weekly performance monitoring & optimisation</li>
+          </ul>
+
+          <div class="pkg-section-label" style="color:var(--gold);">💬 WhatsApp Automation — EXCLUSIVE</div>
+          <ul class="pkg-list">
+            <li><span class="check star">★</span> WhatsApp Business API setup & integration</li>
+            <li><span class="check star">★</span> Automated welcome messages for new customer inquiries</li>
+            <li><span class="check star">★</span> Weekly promotional broadcasts — offers, new dishes, events</li>
+            <li><span class="check star">★</span> Festive & occasion-based auto-messages (Diwali, Eid, etc.)</li>
+            <li><span class="check star">★</span> Customer re-engagement campaigns for repeat footfall</li>
+            <li><span class="check star">★</span> Table booking inquiry automation</li>
+          </ul>
+
+          <div class="pkg-section-label">📊 Management & Reporting</div>
+          <ul class="pkg-list">
+            <li><span class="check">✦</span> Full Instagram & Facebook page management</li>
+            <li><span class="check">✦</span> Caption writing with hashtag strategy</li>
+            <li><span class="check">✦</span> Monthly performance report with WhatsApp metrics</li>
+            <li><span class="check">✦</span> Priority dedicated account manager</li>
+          </ul>
+        </div>
+        <div class="pkg-cta">
+          <a href="#contact" class="btn btn-gold">Choose Premium Plan</a>
+        </div>
+      </div>
+
+      <!-- SPECIAL OFFER BANNER -->
+      <div class="offer-banner">
+        <div class="offer-glow"></div>
+        <div class="offer-badge">🎁 Exclusive Offer for 35K Plan Clients Only</div>
+        <h3>Get a Beautiful <em>Landing Page</em> for Your Restaurant — Built at a Special Price</h3>
+        <p class="offer-note">When you choose our ₹35,000 Premium Plan, we will design and develop a high-converting, professionally crafted landing page for your restaurant business at an exclusive discounted rate. Showcase your menu, ambiance, location, and attract online bookings — all with a stunning web presence.</p>
+        <div class="offer-price-row">
+          <div class="offer-old">₹15,000</div>
+          <div class="offer-new">₹10,000</div>
+          <div class="offer-save">🔥 Save ₹5,000</div>
+        </div>
+        <p class="offer-note" style="margin-top:12px;">This offer is available <strong style="color:var(--white);">only for clients on the 35K plan</strong>. The landing page will be fully custom-designed to match your restaurant's brand and will include your menu, gallery, contact details, and a call-to-action for reservations. <em style="color:var(--gold);">Limited slots available.</em></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY US ══════════ -->
+<section class="whyus-section">
+  <div class="container">
+    <div class="section-label">Why Work With Us</div>
+    <h2 class="section-title">We Don't Just Post. <em>We Produce Results.</em></h2>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h5>Restaurant-Focused Marketing</h5>
+        <p>We understand the restaurant business — peak hours, seasonal menus, festive offers, and local food culture. Our strategies are tailored for food & beverage, not copy-pasted from other industries.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📍</div>
+        <h5>Deep Udaipur Market Knowledge</h5>
+        <p>We know the Udaipur audience — tourists from Mumbai, Delhi, and abroad; local families celebrating occasions; college students; corporate diners. We target the right people at the right time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💡</div>
+        <h5>Creative Content That Converts</h5>
+        <p>Great food deserves great content. We produce visually rich videos and graphics that don't just get likes — they make people want to visit RIGHT NOW. Every piece of content has a purpose.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📈</div>
+        <h5>Transparent Reporting</h5>
+        <p>No confusing jargon. No vague "we're working on it." You receive a clear monthly report showing every metric that matters — reach, clicks, footfall leads, and ROI on your ad spend.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h5>We're Your Marketing Partner</h5>
+        <p>We don't disappear after onboarding. You get a dedicated account manager reachable on WhatsApp for quick responses, content approvals, and campaign updates. We grow together.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚀</div>
+        <h5>Full-Funnel Growth Strategy</h5>
+        <p>From discovery (Meta Ads, Reels) to consideration (influencer content, posters) to conversion (WhatsApp automation, landing page) — we cover the entire customer journey end to end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="section-label" style="margin-bottom:20px;">Ready to Grow?</div>
+  <h2>Let's Start Growing Your<br><em>Restaurants Together</em></h2>
+  <p>Choose a plan, reach out on WhatsApp, and we'll get your restaurants in front of thousands of hungry customers in Udaipur — starting this week.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20the%20restaurant%20SMM%20package%20for%20Udaipur." class="btn-wa" target="_blank">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <a href="mailto:hello@youragency.com" class="btn btn-outline" style="width:auto;display:inline-block;">Send Email Inquiry</a>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:6px;">Prepared exclusively for <strong style="color:var(--gold);">Namaste Mewar Restaurant & Royal Arabia Restaurant</strong> · Udaipur, Rajasthan</p>
+  <p style="opacity:0.5;">This proposal is confidential and intended only for the recipient. All pricing is inclusive of service fees. Ad spend is separate and decided by the client.</p>
+</footer>
+
+</body>
+</html>
